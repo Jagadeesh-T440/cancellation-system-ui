@@ -1,0 +1,34 @@
+<div class="login-page">
+  <header class="portal-header">
+    <img class="brand-logo" src="assets/images/logo.png" [alt]="login.logoAlt" />
+    <h1 class="portal-title">{{ login.portalTitle }}</h1>
+  </header>
+
+  <main class="login-main">
+    <form class="login-form" (ngSubmit)="onSubmit()">
+      <div class="form-field">
+        <label for="username">{{ login.userId }}</label>
+        <input id="username" type="text" [placeholder]="login.userId" name="username"
+          [(ngModel)]="username" required autocomplete="username" />
+      </div>
+
+      <div class="form-field">
+        <label for="password">{{ login.password }}</label>
+        <input id="password" type="password" [placeholder]="login.password" name="password"
+          [(ngModel)]="password" required autocomplete="current-password" />
+        <span *ngIf="showErrorMessage" class="error-message" role="alert">
+          {{ login.invalidCredentials }}
+        </span>
+      </div>
+
+      <button type="submit" class="confirm-btn" [disabled]="!username.trim() || !password.trim()">
+        <img src="assets/images/login.png" alt="" />
+        <span>{{ login.login }}</span>
+      </button>
+
+      <div class="forgot-password">
+        <a href="javascript:void(0)" (click)="openForgotPasswordPopup()">{{ login.forgotPassword }}</a>
+      </div>
+    </form>
+  </main>
+</div>

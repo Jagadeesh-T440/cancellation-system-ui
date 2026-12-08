@@ -1,0 +1,202 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #15518c;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-page {
+  min-height: 100vh;
+  border: 1px solid #1687c5;
+  background: #f8fbfd;
+  display: flex;
+  flex-direction: column;
+}
+
+.portal-header {
+  height: 70px;
+  flex: 0 0 70px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  background: #fbfcfd;
+  border-bottom: 1px solid #e1eaf2;
+  box-shadow: 0 2px 4px rgba(27, 74, 115, 0.06);
+}
+
+.brand-logo {
+  display: block;
+  width: 79px;
+  height: auto;
+}
+
+.portal-title {
+  margin: 0;
+  color: #15518c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.login-main {
+  width: min(100% - 48px, 980px);
+  flex: 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8%;
+  background-image: url('/assets/background_login.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 250px;
+}
+
+.form-field {
+  margin-bottom: 15px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: #15518c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-field input {
+  display: block;
+  width: 100%;
+  height: 31px;
+  box-sizing: border-box;
+  padding: 0 18px;
+  border: 1px solid #8daec9;
+  border-radius: 3px;
+  outline: none;
+  background: #fff;
+  color: #263c50;
+  font: inherit;
+  font-size: 12px;
+  box-shadow: inset 0 1px 2px rgba(26, 74, 116, 0.08);
+}
+
+.form-field input::placeholder {
+  color: #52789b;
+  opacity: 1;
+}
+
+.form-field input:focus {
+  border-color: #1b65a8;
+  box-shadow: 0 0 0 2px rgba(27, 101, 168, 0.12);
+}
+
+.error-message {
+  display: block;
+  margin-top: 6px;
+  color: #b42332;
+  font-size: 12px;
+}
+
+.confirm-btn {
+  width: 100%;
+  height: 30px;
+  box-sizing: border-box;
+  margin-top: 10px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: #1b5fa3;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.24);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.confirm-btn:hover {
+  background: #164f89;
+}
+
+.confirm-btn:disabled {
+  background: #9aafc2;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.confirm-btn:disabled:hover {
+  background: #9aafc2;
+}
+
+.confirm-btn:focus-visible {
+  outline: 2px solid #15518c;
+  outline-offset: 2px;
+}
+
+.confirm-btn img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  object-fit: contain;
+}
+
+.forgot-password {
+  margin-top: 9px;
+  text-align: right;
+}
+
+.forgot-password a {
+  color: #15518c;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .portal-header {
+    height: 62px;
+    flex-basis: 62px;
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .brand-logo {
+    width: 70px;
+  }
+
+  .portal-title {
+    font-size: 12px;
+  }
+
+  .login-main {
+    width: min(100% - 40px, 340px);
+    justify-content: center;
+    padding: 28px 0;
+    background-position: 35% center;
+  }
+
+  .login-form {
+    max-width: 320px;
+  }
+}
+
+@media (max-height: 480px) and (min-width: 561px) {
+  .login-main {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+}

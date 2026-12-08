@@ -1,0 +1,213 @@
+<div class="registration-page">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/images/logo.png" [alt]="register.logoAlt" />
+      <span class="brand-divider" aria-hidden="true"></span>
+      <h1>{{ register.portalTitle }}</h1>
+    </div>
+
+    <div class="account">
+      <span class="user-avatar" aria-hidden="true">
+        <img src="assets/images/profile.png" alt="" />
+      </span>
+      <div class="account-details">
+        <strong>{{ displayName }}</strong>
+        <span>{{ userEmail }}</span>
+      </div>
+      <button class="logout-button" type="button" (click)="openLogoutConfirmation()">
+        <img src="assets/images/logout-icon.png" alt="" />
+        {{ register.logout }}
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <h2>{{ formConfig.title }}</h2>
+    <p class="subtitle">{{ formConfig.subtitle }}</p>
+
+    <form #registrationForm="ngForm" (ngSubmit)="submitApplication(registrationForm)" novalidate>
+      <ng-template #renderFields let-fields="fields">
+        <div *ngFor="let field of fields"
+          [ngClass]="field.wrapperClass || (field.type === 'validate' ? 'validate-field' : 'field')">
+          <ng-container [ngSwitch]="field.type">
+            <ng-container *ngSwitchCase="'validate'">
+              <div class="validate-button-row">
+                <button type="button" class="primary-button" (click)="validateSubject()"
+                  [disabled]="isValidatingSubject">{{ field.label }}</button>
+                <img *ngIf="isNinAinValid" class="validation-profile-icon"
+                  src="assets/images/icon_Suceess right.png" alt="" aria-hidden="true" />
+              </div>
+              <small *ngIf="isValidatingSubject" class="validation-message validation-pending" role="status">
+                {{ formConfig.messages.validatingNinAin }}
+              </small>
+              <small *ngIf="validationMessage" class="validation-message"
+                [class.validation-success]="isNinAinValid" role="status">
+                {{ validationMessage }}
+              </small>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="'file'">
+              <label class="upload-area" [for]="field.name">
+                <img [src]="field.uploadIcon" alt="" />
+                <span>{{ field.label }} <b *ngIf="isFieldRequired(field)">*</b></span>
+              </label>
+              <input [id]="field.name" class="file-input" type="file" [accept]="field.accept"
+                [multiple]="field.multiple" (change)="onFilesSelected($event)" />
+              <p class="document-count">{{ field.uploadedDocumentsLabel }} ({{ uploadedFiles.length }})</p>
+              <ul *ngIf="uploadedFiles.length" class="file-list">
+                <li *ngFor="let file of uploadedFiles; let index = index">
+                  <span>{{ file.name }}</span>
+                  <div class="file-actions">
+                    <button *ngIf="isImageFile(file)" type="button" class="file-preview-button"
+                      (click)="openImagePreview(file)" [attr.aria-label]="field.previewLabel">
+                      <img src="assets/images/preview_icon.png" alt="" />
+                    </button>
+                    <button type="button" (click)="removeFile(index)"
+                      [attr.aria-label]="field.removeLabel + ' ' + file.name">
+                      {{ field.removeLabel }}
+                    </button>
+                  </div>
+                </li>
+              </ul>
+              <p *ngIf="submissionError" class="field-error" role="alert">{{ submissionError }}</p>
+            </ng-container>
+
+            <ng-container *ngSwitchCase="'checkbox'">
+              <label class="declaration-label">
+                <input type="checkbox" [name]="field.name" [(ngModel)]="formData[field.name]"
+                  [required]="isFieldRequired(field)" />
+                <span>{{ field.label }}</span>
+              </label>
+            </ng-container>
+
+            <ng-container *ngSwitchDefault>
+              <label [for]="field.name">
+                {{ field.label }} <span *ngIf="isFieldRequired(field)">*</span>
+              </label>
+
+              <select *ngIf="field.type === 'select'" [id]="field.name" [name]="field.name"
+                [(ngModel)]="formData[field.name]" [required]="isFieldRequired(field)">
+                <option *ngIf="field.placeholder" value="" disabled>{{ field.placeholder }}</option>
+                <option *ngFor="let option of field.options" [value]="option">{{ option }}</option>
+              </select>
+
+              <textarea *ngIf="field.type === 'textarea'" [id]="field.name" [name]="field.name"
+                [(ngModel)]="formData[field.name]" [required]="isFieldRequired(field)"
+                [pattern]="field.pattern || null"></textarea>
+
+              <input *ngIf="field.type !== 'select' && field.type !== 'textarea'"
+                [id]="field.name" [name]="field.name" [type]="field.type"
+                [(ngModel)]="formData[field.name]" [required]="isFieldRequired(field)"
+                [pattern]="field.pattern || null"
+                [disabled]="field.name === 'ninAin' && isValidatingSubject"
+                (ngModelChange)="onFieldValueChange(field.name)" />
+            </ng-container>
+          </ng-container>
+
+          <small *ngIf="showFieldError(field, registrationForm)" class="field-error">
+            {{ getFieldErrorMessage(field, registrationForm) }}
+          </small>
+        </div>
+      </ng-template>
+
+      <ng-container *ngFor="let section of formConfig.sections" [ngSwitch]="section.type">
+        <section *ngSwitchCase="'fields'" [ngClass]="section.className">
+          <h3 *ngIf="section.title">
+            {{ section.title }}<span *ngIf="section.requiredIndicator"> *</span>
+          </h3>
+          <div *ngIf="section.gridClass" [ngClass]="section.gridClass">
+            <ng-container *ngTemplateOutlet="renderFields; context: { fields: section.fields }"></ng-container>
+          </div>
+          <ng-container *ngIf="!section.gridClass"
+            [ngTemplateOutlet]="renderFields" [ngTemplateOutletContext]="{ fields: section.fields }">
+          </ng-container>
+        </section>
+
+        <div *ngSwitchCase="'cards'" [ngClass]="section.className">
+          <section *ngFor="let card of section.cards" [ngClass]="card.className">
+            <h3>{{ card.title }}</h3>
+            <div *ngIf="card.gridClass" [ngClass]="card.gridClass">
+              <ng-container *ngTemplateOutlet="renderFields; context: { fields: card.fields }"></ng-container>
+            </div>
+            <ng-container *ngIf="!card.gridClass"
+              [ngTemplateOutlet]="renderFields" [ngTemplateOutletContext]="{ fields: card.fields }">
+            </ng-container>
+          </section>
+        </div>
+
+        <ng-container *ngSwitchCase="'actions'">
+          <div class="form-actions">
+            <button type="button" class="secondary-button" (click)="cancelApplication()">
+              {{ section.cancelLabel }}
+            </button>
+            <button type="submit" class="primary-button submit-button"
+              [disabled]="isBuildingRequest || !isNinAinValid">
+              <span class="add-icon" aria-hidden="true">+</span>
+              {{ section.submitLabel }}
+            </button>
+          </div>
+        </ng-container>
+      </ng-container>
+    </form>
+
+    <div *ngIf="previewImageUrl as imagePreviewUrl" class="image-preview-overlay" (click)="closeImagePreview()">
+      <section class="image-preview-dialog" role="dialog" aria-modal="true"
+        [attr.aria-label]="formConfig.imagePreview.title" (click)="$event.stopPropagation()">
+        <button type="button" class="preview-close-button" (click)="closeImagePreview()"
+          [attr.aria-label]="formConfig.imagePreview.close">
+          <img src="assets/images/cross.png" alt="" aria-hidden="true" />
+        </button>
+
+        <div class="preview-toolbar">
+          <button type="button" (click)="zoomOut()" [disabled]="previewZoom <= minPreviewZoom"
+            [attr.aria-label]="formConfig.imagePreview.zoomOut">
+            <span aria-hidden="true">−</span>
+          </button>
+          <span>{{ previewZoom * 100 }}%</span>
+          <button type="button" (click)="zoomIn()" [disabled]="previewZoom >= maxPreviewZoom"
+            [attr.aria-label]="formConfig.imagePreview.zoomIn">
+            <span aria-hidden="true">+</span>
+          </button>
+        </div>
+
+        <div class="preview-stage" (wheel)="onPreviewWheel($event)">
+          <img [src]="imagePreviewUrl" [alt]="formConfig.imagePreview.imageAlt"
+            [style.transform]="'scale(' + previewZoom + ')'" />
+        </div>
+      </section>
+    </div>
+
+    <div *ngIf="requestPreviewOpen && requestBody" class="request-preview-overlay"
+      (click)="closeRequestPreview()">
+      <section class="request-preview-dialog" role="dialog" aria-modal="true"
+        [attr.aria-label]="formConfig.requestPreview.title" (click)="$event.stopPropagation()">
+        <button type="button" class="preview-close-button" (click)="closeRequestPreview()"
+          [attr.aria-label]="formConfig.requestPreview.closeAriaLabel">
+          <img src="assets/images/cross.png" alt="" aria-hidden="true" />
+        </button>
+        <h3>{{ formConfig.requestPreview.title }}</h3>
+        <pre class="request-body-json">{{ requestBody | json }}</pre>
+        <button type="button" class="secondary-button" (click)="closeRequestPreview()">
+          {{ formConfig.requestPreview.close }}
+        </button>
+      </section>
+    </div>
+  </main>
+  <div *ngIf="isLogoutConfirmationOpen" class="logout-confirmation-backdrop"
+    (click)="closeLogoutConfirmation()">
+    <section class="logout-confirmation-dialog" role="dialog" aria-modal="true"
+      aria-labelledby="logout-confirmation-title" (click)="$event.stopPropagation()"
+      (keydown.escape)="closeLogoutConfirmation()">
+      <h2 id="logout-confirmation-title">{{ logoutConfirmation.title }}</h2>
+      <p>{{ logoutConfirmation.message }}</p>
+      <div class="logout-confirmation-actions">
+        <button type="button" class="logout-confirmation-no" (click)="closeLogoutConfirmation()">
+          {{ logoutConfirmation.no }}
+        </button>
+        <button type="button" class="logout-confirmation-yes" (click)="confirmLogout()">
+          {{ logoutConfirmation.yes }}
+        </button>
+      </div>
+    </section>
+  </div>
+</div>

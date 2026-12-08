@@ -1,0 +1,187 @@
+{
+  "title": "Submit an Application for Stop-listing",
+  "subtitle": "Enter the details to submit stop-listing of NIN/AIN",
+  "sections": [
+    {
+      "type": "fields",
+      "title": "Data Subject Details",
+      "className": "form-card",
+      "gridClass": "subject-grid",
+      "fields": [
+        {
+          "name": "ninAin",
+          "type": "text",
+          "label": "NIN/AIN",
+          "required": true,
+          "errorMessage": "NIN/AIN is required.",
+          "pattern": "^[a-zA-Z0-9]{14,14}$",
+          "invalidMessage": "Invalid NIN/AIN."
+        },
+        {
+          "name": "dateOfBirth",
+          "type": "date",
+          "label": "Date of Birth"
+        },
+        {
+          "name": "validateSubject",
+          "type": "validate",
+          "label": "Validate"
+        }
+      ]
+    },
+    {
+      "type": "fields",
+      "title": "Stop-listing Details",
+      "className": "form-card stop-listing-card",
+      "gridClass": "details-grid",
+      "fields": [
+        {
+          "name": "reason",
+          "type": "select",
+          "label": "Reason for Stop-listing",
+          "required": true,
+          "placeholder": "Select reason",
+          "errorMessage": "Select a reason.",
+          "options": [
+            "Defect",
+            "Multiple Registration",
+            "Court Order",
+            "Fraud registration",
+            "Other"
+          ]
+        },
+        {
+          "name": "requestedEntity",
+          "type": "select",
+          "label": "Requested Entity",
+          "required": true,
+          "placeholder": "Select requested entity",
+          "errorMessage": "Select a requested entity.",
+          "options": [
+            "NIRA",
+            "District Office"
+          ]
+        },
+        {
+          "name": "comments",
+          "type": "textarea",
+          "label": "Comments",
+          "required": false,
+          "requiredWhen": {
+            "field": "reason",
+            "equals": "Other"
+          },
+          "errorMessage": "Comments are required when Other is selected.",
+          "pattern": "^.{3,200}$",
+          "invalidMessage": "Invalid Comments.",
+          "wrapperClass": "field comments-field"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "className": "lower-grid",
+      "cards": [
+        {
+          "title": "Contact Information",
+          "className": "form-card",
+          "gridClass": "contact-fields",
+          "fields": [
+            {
+              "name": "email",
+              "type": "email",
+              "label": "Email Address",
+              "wrapperClass": "field contact-email",
+              "pattern": "^(?=.{1,67}$)[A-Za-z0-9_\\-]+(\\.[A-Za-z0-9_]+)*@[A-Za-z0-9_-]+(\\.[A-Za-z0-9_]+)*(\\.[a-zA-Z]{2,})$",
+              "invalidMessage": "Invalid Email Address."
+            },
+            {
+              "name": "countryCode",
+              "type": "select",
+              "label": "Country Code",
+              "wrapperClass": "field country-field",
+              "options": [
+                "+256",
+                "+255",
+                "+254",
+                "+250",
+                "+1",
+                "+44"
+              ]
+            },
+            {
+              "name": "phoneNumber",
+              "type": "tel",
+              "label": "Phone Number",
+              "pattern": "^\\d{9,11}$",
+              "invalidMessage": "Invalid Phone Number."
+            }
+          ]
+        },
+        {
+          "title": "Supporting Documents",
+          "className": "form-card",
+          "fields": [
+            {
+              "name": "supportingDocuments",
+              "type": "file",
+              "label": "Upload Supporting Documents",
+              "required": true,
+              "accept": ".pdf,.png,.jpg,.jpeg",
+              "multiple": true,
+              "errorMessage": "Upload at least one supporting document.",
+              "uploadIcon": "assets/images/upload_document_icon.png",
+              "uploadedDocumentsLabel": "Uploaded Documents",
+              "previewLabel": "Preview",
+              "removeLabel": "Remove"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fields",
+      "title": "Declaration",
+      "className": "declaration",
+      "requiredIndicator": true,
+      "fields": [
+        {
+          "name": "declaration",
+          "type": "checkbox",
+          "label": "I confirm that the information provided is accurate to the best of my knowledge and that the supporting documentation submitted is relevant to the matter referred for review and appropriate action by NIRA",
+          "required": true,
+          "errorMessage": "Confirm the declaration before submitting."
+        }
+      ]
+    },
+    {
+      "type": "actions",
+      "cancelLabel": "Cancel Application",
+      "submitLabel": "Submit Stop-listing"
+    }
+  ],
+  "messages": {
+    "enterNinAin": "Enter NIN/AIN.",
+    "invalidNinAin": "Invalid NIN/AIN.",
+    "documentReadFailed": "Unable to read one or more supporting documents. Please try again.",
+    "ninValidationFailed": "Unable to validate NIN/AIN right now. Please try again.",
+    "validatingNinAin": "Validating NIN/AIN...",
+    "ninAinValid": "NIN/AIN is valid.",
+    "ninAinNotActivated": "NIN/AIN is not activated.",
+    "ninAinDeceased": "NIN/AIN is present, but the person is marked as deceased. Further proceedings are restricted.",
+    "ninAinNotPresent": "NIN/AIN is not present in the system. Provide a valid NIN/AIN to proceed."
+  },
+  "requestPreview": {
+    "title": "Request Body Preview",
+    "close": "Close",
+    "closeAriaLabel": "Close request body preview"
+  },
+  "imagePreview": {
+    "previewLabel": "Preview",
+    "title": "Image preview",
+    "imageAlt": "Uploaded image preview",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "close": "Close image preview"
+  }
+}

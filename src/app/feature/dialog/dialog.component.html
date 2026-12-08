@@ -1,0 +1,30 @@
+<div class="dialog-backdrop" (click)="cancel()">
+  <section class="terms-dialog" role="dialog" aria-modal="true" aria-labelledby="terms-title"
+    tabindex="-1" (click)="$event.stopPropagation()" (keydown.escape)="cancel()">
+    <h2 id="terms-title">{{ termsAndConditions.title }}</h2>
+
+    <div class="terms-content">
+      <section *ngFor="let section of termsAndConditions.sections">
+        <h3>{{ section.heading }}</h3>
+        <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
+        <ol *ngIf="section.list?.length">
+          <li *ngFor="let item of section.list">{{ item }}</li>
+        </ol>
+      </section>
+    </div>
+
+    <label class="terms-acceptance">
+      <input type="checkbox" [(ngModel)]="termsAccepted" />
+      <span>{{ termsAndConditions.acceptanceLabel }}</span>
+    </label>
+
+    <div class="dialog-actions">
+      <button type="button" class="cancel-button" (click)="cancel()">
+        {{ termsAndConditions.cancel }}
+      </button>
+      <button type="button" class="accept-button" [disabled]="!termsAccepted" (click)="accept()">
+        {{ termsAndConditions.accept }}
+      </button>
+    </div>
+  </section>
+</div>

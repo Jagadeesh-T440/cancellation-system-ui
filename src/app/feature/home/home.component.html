@@ -1,0 +1,126 @@
+<div class="home-page">
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/images/logo.png" [alt]="home.logoAlt" />
+      <h1>{{ home.portalTitle }}</h1>
+    </div>
+
+    <button class="submit-button" type="button" (click)="openTermsDialog()">
+      <span class="add-icon" aria-hidden="true">+</span>
+      <span>{{ home.submitStopListing }}</span>
+    </button>
+  </header>
+
+  <div class="page-body">
+    <aside class="sidebar">
+      <nav class="navigation" [attr.aria-label]="home.sectionsAriaLabel">
+        <button *ngFor="let section of sections; let index = index" type="button" class="nav-item"
+          [class.active]="activeSection === section" (click)="activeSection = section">
+          <span class="nav-icon" aria-hidden="true">
+            <img *ngIf="index === 0" src="assets/images/application_sidebar_icon.png" alt="" />
+            <img *ngIf="index === 1" src="assets/images/interview_sidebar_icon.png" alt="" />
+            <img *ngIf="index === 2" src="assets/images/notice_sidebar_icon.png" alt="" />
+            <img *ngIf="index === 3" src="assets/images/district_sidebar_icon.png" alt="" />
+            <img *ngIf="index === 4" src="assets/images/reversal_sidebar_icon.png" alt="" />
+          </span>
+          <span>{{ section }}</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-summary">
+          <span class="user-avatar" aria-hidden="true">
+            <img src="assets/images/profile.png" alt="" />
+          </span>
+          <div class="user-details">
+            <strong>{{ displayName }}</strong>
+            <span>{{ email }}</span>
+          </div>
+
+          <app-dialog *ngIf="isTermsDialogOpen"
+            (cancelled)="closeTermsDialog()"
+            (accepted)="acceptTermsAndContinue()">
+          </app-dialog>
+        </div>
+        <button class="logout-button" type="button" (click)="openLogoutConfirmation()">
+          <img src="assets/images/logout-icon.png" alt="" />
+          {{ home.logout }}
+        </button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <h2>{{ activeSection }}</h2>
+
+      <div class="toolbar">
+        <label class="search-field">
+          <span class="visually-hidden">{{ home.searchApplications }}</span>
+          <input type="search" [(ngModel)]="searchText" [placeholder]="home.search"
+            [attr.aria-label]="home.searchApplications" />
+        </label>
+
+        <div class="filter-wrap">
+          <button type="button" class="secondary-button" [attr.aria-expanded]="isFilterOpen"
+            (click)="isFilterOpen = !isFilterOpen">
+            {{ home.filters }}
+          </button>
+          <div class="filter-menu" *ngIf="isFilterOpen">
+            <label for="status-filter">{{ home.status }}</label>
+            <select id="status-filter" [(ngModel)]="selectedStatus">
+              <option>{{ home.allStatuses }}</option>
+              <option>{{ home.underReview }}</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="secondary-button refresh-button" (click)="refresh()">
+          {{ home.refresh }}
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ home.cancellationRequestId }}</th>
+              <th>{{ home.reasonForStopListing }}</th>
+              <th>{{ home.ninAin }}</th>
+              <th>{{ home.date }}</th>
+              <th>{{ home.applicationStatus }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let application of visibleApplications">
+              <td>{{ application.requestId }}</td>
+              <td>{{ application.reason }}</td>
+              <td>{{ application.ninAin }}</td>
+              <td>{{ application.date }}</td>
+              <td>{{ application.status }}</td>
+            </tr>
+            <tr *ngIf="visibleApplications.length === 0">
+              <td colspan="5" class="empty-state">{{ home.noApplications }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div *ngIf="isLogoutConfirmationOpen" class="logout-confirmation-backdrop"
+    (click)="closeLogoutConfirmation()">
+    <section class="logout-confirmation-dialog" role="dialog" aria-modal="true"
+      aria-labelledby="logout-confirmation-title" (click)="$event.stopPropagation()"
+      (keydown.escape)="closeLogoutConfirmation()">
+      <h2 id="logout-confirmation-title">{{ logoutConfirmation.title }}</h2>
+      <p>{{ logoutConfirmation.message }}</p>
+      <div class="logout-confirmation-actions">
+        <button type="button" class="logout-confirmation-no" (click)="closeLogoutConfirmation()">
+          {{ logoutConfirmation.no }}
+        </button>
+        <button type="button" class="logout-confirmation-yes" (click)="confirmLogout()">
+          {{ logoutConfirmation.yes }}
+        </button>
+      </div>
+    </section>
+  </div>
+</div>

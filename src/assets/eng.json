@@ -1,0 +1,123 @@
+{
+  "login": {
+    "logoAlt": "NIRA",
+    "portalTitle": "NIRA Cancellation Services Portal",
+    "userId": "User ID",
+    "email": "Email",
+    "password": "Password",
+    "invalidCredentials": "Invalid email or password",
+    "login": "Login",
+    "forgotPassword": "Forgot Password?",
+    "forgotPasswordHelp": "Please contact the administrator to retrieve or reset your password.",
+    "close": "Close"
+  },
+  "home": {
+    "logoAlt": "NIRA",
+    "portalTitle": "NIRA Cancellation Services Portal",
+    "submitStopListing": "Submit Stop-listing",
+    "sectionsAriaLabel": "Cancellation service sections",
+    "sections": [
+      "Applications for Review",
+      "Flagged for Interview",
+      "Notice Sent to Cancel",
+      "Sent to District",
+      "Reversal of Cancellation"
+    ],
+    "signedInUser": "Signed-in user",
+    "logout": "Logout",
+    "searchApplications": "Search applications",
+    "search": "Search",
+    "filters": "Filters",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "underReview": "Under Review",
+    "refresh": "Refresh",
+    "cancellationRequestId": "Cancellation Request ID",
+    "reasonForStopListing": "Reason for Stop-listing",
+    "ninAin": "NIN / AIN",
+    "date": "Date",
+    "applicationStatus": "Status",
+    "noApplications": "No applications to display."
+  },
+  "register": {
+    "logoAlt": "NIRA",
+    "portalTitle": "NIRA Cancellation Services Portal",
+    "signedInUser": "Signed-in user",
+    "logout": "Logout"
+  },
+  "termsAndConditions": {
+    "title": "Terms and Conditions – Stop Listing Application",
+    "sections": [
+      {
+        "heading": "DATA PROTECTION AND PRIVACY NOTICE",
+        "paragraphs": [
+          "This notice explains how the National Identification and Registration Authority (NIRA) collects, processes, stores, and uses personal information submitted through the Stop Listing Application in accordance with the Registration of Persons Act, Cap. 332, and the Data Protection and Privacy Act, Cap. 97."
+        ]
+      },
+      {
+        "heading": "Who are we?",
+        "paragraphs": [
+          "The National Identification and Registration Authority (NIRA) is a government agency responsible for maintaining the National Identification Register in Uganda."
+        ]
+      },
+      {
+        "heading": "Why do we collect your information?",
+        "paragraphs": [
+          "NIRA collects your personal information to verify your identity, validate the Stop Listing request, review supporting documents, and process the application in accordance with applicable laws and procedures."
+        ]
+      },
+      {
+        "heading": "What information do we collect?",
+        "paragraphs": [
+          "The information may include:"
+        ],
+        "list": [
+          "Full names and identification number (NIN/AIN).",
+          "Date of birth and contact details.",
+          "Residential address.",
+          "Reason for requesting Stop Listing.",
+          "Supporting documents and relevant evidence."
+        ]
+      },
+      {
+        "heading": "How is your information used and protected?",
+        "paragraphs": [
+          "Your information will be used only for application verification, assessment, processing, and other lawful purposes. NIRA implements appropriate administrative, physical, and technical measures to protect your personal information against unauthorized access or disclosure."
+        ]
+      },
+      {
+        "heading": "Will your information be shared?",
+        "paragraphs": [
+          "Your information may be shared with authorized government institutions or relevant authorities where required or permitted by applicable laws."
+        ]
+      },
+      {
+        "heading": "What are your responsibilities?",
+        "paragraphs": [
+          "You are responsible for providing accurate and complete information and submitting genuine supporting documents. Providing false or misleading information may result in rejection of your application or other legal action."
+        ]
+      },
+      {
+        "heading": "What happens after submission?",
+        "paragraphs": [
+          "Your application will undergo verification and review by authorized NIRA officials. Submission does not guarantee approval. You may be required to provide additional information or supporting documents."
+        ]
+      },
+      {
+        "heading": "Your acceptance of these Terms and Conditions",
+        "paragraphs": [
+          "By accepting these Terms and Conditions, you confirm that the information provided is accurate and complete, authorize NIRA to verify the submitted details, and agree to comply with the applicable laws and procedures governing the Stop Listing process."
+        ]
+      }
+    ],
+    "acceptanceLabel": "I have read and accept the terms and conditions to submit stop-listing application.",
+    "cancel": "Cancel",
+    "accept": "Accept"
+  },
+  "logoutConfirmation": {
+    "title": "Confirm Logout",
+    "message": "Are you sure you want to log out?",
+    "yes": "Yes",
+    "no": "No"
+  }
+}
