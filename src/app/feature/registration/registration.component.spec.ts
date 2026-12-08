@@ -225,7 +225,7 @@ describe('RegistrationComponent', () => {
     const revokeObjectUrl = spyOn(URL, 'revokeObjectURL');
 
     expect(component.isImageFile(image)).toBeTrue();
-    component.openImagePreview(image);
+    component.openFilePreview(image);
     expect(component.previewImageUrl).toBe('blob:preview');
     expect(document.body.style.overflow).toBe('hidden');
     expect(document.documentElement.style.overflow).toBe('hidden');
@@ -242,9 +242,39 @@ describe('RegistrationComponent', () => {
     }
     expect(component.previewZoom).toBe(component.maxPreviewZoom);
 
-    component.closeImagePreview();
+    component.closeDocumentPreview();
     expect(component.previewImageUrl).toBeNull();
     expect(revokeObjectUrl).toHaveBeenCalledWith('blob:preview');
+    expect(document.body.style.overflow).toBe(bodyOverflow);
+    expect(document.documentElement.style.overflow).toBe(documentOverflow);
+  });
+
+  it('previews PDF uploads in a scrollable document viewer', () => {
+    const pdf = new File(['pdf content'], 'support.pdf', { type: 'application/pdf' });
+    const bodyOverflow = document.body.style.overflow;
+    const documentOverflow = document.documentElement.style.overflow;
+    spyOn(URL, 'createObjectURL').and.returnValue('blob:pdf-preview');
+    const revokeObjectUrl = spyOn(URL, 'revokeObjectURL');
+
+    expect(component.isPdfFile(pdf)).toBeTrue();
+    expect(component.isPreviewableFile(pdf)).toBeTrue();
+    component.openFilePreview(pdf);
+    fixture.detectChanges();
+
+    const frame = fixture.nativeElement.querySelector('.preview-dialog iframe') as HTMLIFrameElement;
+    expect(frame).not.toBeNull();
+    expect(frame.title).toBe(component.formConfig.pdfPreview.documentTitle);
+    expect(fixture.nativeElement.querySelector('.preview-dialog .preview-toolbar')).toBeNull();
+    expect(getComputedStyle(fixture.nativeElement.querySelector('.preview-stage')).overflow)
+      .toBe('auto');
+    expect(document.body.style.overflow).toBe('hidden');
+    expect(document.documentElement.style.overflow).toBe('hidden');
+
+    component.closeDocumentPreview();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.preview-dialog iframe')).toBeNull();
+    expect(revokeObjectUrl).toHaveBeenCalledWith('blob:pdf-preview');
     expect(document.body.style.overflow).toBe(bodyOverflow);
     expect(document.documentElement.style.overflow).toBe(documentOverflow);
   });

@@ -2,6 +2,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, Inject, OnDestroy, PLATFORM_ID } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { DataStorageService } from '../../core/services/data-storage.service';
 import { formatDisplayUsername } from '../../app.util';
@@ -82,11 +83,15 @@ interface RegistrationFormConfig {
     closeAriaLabel: string;
   };
   imagePreview: {
-    previewLabel: string;
     title: string;
     imageAlt: string;
     zoomIn: string;
     zoomOut: string;
+    close: string;
+  };
+  pdfPreview: {
+    title: string;
+    documentTitle: string;
     close: string;
   };
 }
@@ -135,6 +140,8 @@ export class RegistrationComponent implements OnDestroy {
   };
   uploadedFiles: File[] = [];
   previewImageUrl: string | null = null;
+  previewPdfUrl: SafeResourceUrl | null = null;
+  private previewObjectUrl: string | null = null;
   private previewFile: File | null = null;
   private previousOverflow: { body: string; document: string } | null = null;
   previewZoom = 1;
@@ -156,7 +163,8 @@ export class RegistrationComponent implements OnDestroy {
     private router: Router,
     private dataStorageService: DataStorageService,
     @Inject(DOCUMENT) private document: Document,
-    @Inject(PLATFORM_ID) private platformId: object
+    @Inject(PLATFORM_ID) private platformId: object,
+    private sanitizer: DomSanitizer
   ) {
     if (isPlatformBrowser(this.platformId)) {
       const username =
@@ -356,11 +364,34 @@ export class RegistrationComponent implements OnDestroy {
     return file.type.startsWith('image/') || /\.(png|jpe?g)$/i.test(file.name);
   }
 
-  openImagePreview(file: File): void {
-    this.closeImagePreview();
+  isPdfFile(file: File): boolean {
+    return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+  }
+
+  isPreviewableFile(file: File): boolean {
+    return this.isImageFile(file) || this.isPdfFile(file);
+  }
+
+  openFilePreview(file: File): void {
+    if (!this.isPreviewableFile(file)) {
+      return;
+    }
+
+    this.closeDocumentPreview();
     this.previewFile = file;
-    this.previewImageUrl = URL.createObjectURL(file);
-    this.previewZoom = 1;
+    this.previewObjectUrl = URL.createObjectURL(file);
+    if (this.isImageFile(file)) {
+      this.previewImageUrl = this.previewObjectUrl;
+      this.previewZoom = 1;
+    } else {
+      this.previewPdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+        `${this.previewObjectUrl}#toolbar=0&navpanes=0`
+      );
+    }
+    this.lockPageScroll();
+  }
+
+  private lockPageScroll(): void {
     this.previousOverflow = {
       body: this.document.body.style.overflow,
       document: this.document.documentElement.style.overflow,
@@ -388,12 +419,14 @@ export class RegistrationComponent implements OnDestroy {
     }
   }
 
-  closeImagePreview(): void {
-    if (this.previewImageUrl) {
-      URL.revokeObjectURL(this.previewImageUrl);
-      this.previewImageUrl = null;
+  closeDocumentPreview(): void {
+    if (this.previewObjectUrl) {
+      URL.revokeObjectURL(this.previewObjectUrl);
     }
 
+    this.previewObjectUrl = null;
+    this.previewImageUrl = null;
+    this.previewPdfUrl = null;
     this.previewFile = null;
     this.previewZoom = 1;
     if (this.previousOverflow) {
@@ -413,14 +446,14 @@ export class RegistrationComponent implements OnDestroy {
 
   removeFile(index: number): void {
     if (this.previewFile === this.uploadedFiles[index]) {
-      this.closeImagePreview();
+      this.closeDocumentPreview();
     }
 
     this.uploadedFiles = this.uploadedFiles.filter((_, fileIndex) => fileIndex !== index);
   }
 
   ngOnDestroy(): void {
-    this.closeImagePreview();
+    this.closeDocumentPreview();
   }
 
   async submitApplication(form: NgForm): Promise<void> {

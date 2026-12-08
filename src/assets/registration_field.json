@@ -177,11 +177,15 @@
     "closeAriaLabel": "Close request body preview"
   },
   "imagePreview": {
-    "previewLabel": "Preview",
     "title": "Image preview",
     "imageAlt": "Uploaded image preview",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "close": "Close image preview"
+  },
+  "pdfPreview": {
+    "title": "PDF preview",
+    "documentTitle": "Uploaded PDF preview",
+    "close": "Close PDF preview"
   }
 }

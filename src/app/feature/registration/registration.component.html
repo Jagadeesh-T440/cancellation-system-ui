@@ -58,8 +58,8 @@
                 <li *ngFor="let file of uploadedFiles; let index = index">
                   <span>{{ file.name }}</span>
                   <div class="file-actions">
-                    <button *ngIf="isImageFile(file)" type="button" class="file-preview-button"
-                      (click)="openImagePreview(file)" [attr.aria-label]="field.previewLabel">
+                    <button *ngIf="isPreviewableFile(file)" type="button" class="file-preview-button"
+                      (click)="openFilePreview(file)" [attr.aria-label]="field.previewLabel">
                       <img src="assets/images/preview_icon.png" alt="" />
                     </button>
                     <button type="button" (click)="removeFile(index)"
@@ -150,30 +150,38 @@
       </ng-container>
     </form>
 
-    <div *ngIf="previewImageUrl as imagePreviewUrl" class="image-preview-overlay" (click)="closeImagePreview()">
-      <section class="image-preview-dialog" role="dialog" aria-modal="true"
-        [attr.aria-label]="formConfig.imagePreview.title" (click)="$event.stopPropagation()">
-        <button type="button" class="preview-close-button" (click)="closeImagePreview()"
-          [attr.aria-label]="formConfig.imagePreview.close">
+    <div *ngIf="previewImageUrl || previewPdfUrl" class="image-preview-overlay"
+      (click)="closeDocumentPreview()">
+      <section class="preview-dialog" role="dialog" aria-modal="true"
+        [attr.aria-label]="previewImageUrl ? formConfig.imagePreview.title : formConfig.pdfPreview.title"
+        (click)="$event.stopPropagation()">
+        <button type="button" class="preview-close-button" (click)="closeDocumentPreview()"
+          [attr.aria-label]="previewImageUrl ? formConfig.imagePreview.close : formConfig.pdfPreview.close">
           <img src="assets/images/cross.png" alt="" aria-hidden="true" />
         </button>
 
-        <div class="preview-toolbar">
-          <button type="button" (click)="zoomOut()" [disabled]="previewZoom <= minPreviewZoom"
-            [attr.aria-label]="formConfig.imagePreview.zoomOut">
-            <span aria-hidden="true">−</span>
-          </button>
-          <span>{{ previewZoom * 100 }}%</span>
-          <button type="button" (click)="zoomIn()" [disabled]="previewZoom >= maxPreviewZoom"
-            [attr.aria-label]="formConfig.imagePreview.zoomIn">
-            <span aria-hidden="true">+</span>
-          </button>
-        </div>
-
-        <div class="preview-stage" (wheel)="onPreviewWheel($event)">
-          <img [src]="imagePreviewUrl" [alt]="formConfig.imagePreview.imageAlt"
-            [style.transform]="'scale(' + previewZoom + ')'" />
-        </div>
+        <ng-container *ngIf="previewImageUrl as imagePreviewUrl; else pdfDocumentPreview">
+          <div class="preview-toolbar">
+            <button type="button" (click)="zoomOut()" [disabled]="previewZoom <= minPreviewZoom"
+              [attr.aria-label]="formConfig.imagePreview.zoomOut">
+              <span aria-hidden="true">−</span>
+            </button>
+            <span>{{ previewZoom * 100 }}%</span>
+            <button type="button" (click)="zoomIn()" [disabled]="previewZoom >= maxPreviewZoom"
+              [attr.aria-label]="formConfig.imagePreview.zoomIn">
+              <span aria-hidden="true">+</span>
+            </button>
+          </div>
+          <div class="preview-stage" (wheel)="onPreviewWheel($event)">
+            <img [src]="imagePreviewUrl" [alt]="formConfig.imagePreview.imageAlt"
+              [style.transform]="'scale(' + previewZoom + ')'" />
+          </div>
+        </ng-container>
+        <ng-template #pdfDocumentPreview>
+          <div *ngIf="previewPdfUrl as pdfPreviewUrl" class="preview-stage">
+            <iframe [src]="pdfPreviewUrl" [title]="formConfig.pdfPreview.documentTitle"></iframe>
+          </div>
+        </ng-template>
       </section>
     </div>
 
